@@ -1,0 +1,325 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.store{max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem;font-family:var(--font-sans)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.75rem;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:500;color:var(--color-text-primary);letter-spacing:-0.5px}
+.logo span{color:#e53935}
+.logo sub{font-size:11px;color:var(--color-text-secondary);font-weight:400;margin-left:6px;letter-spacing:.03em}
+.search-bar{flex:1;max-width:380px;display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:6px 12px}
+.search-bar input{border:none;background:transparent;outline:none;font-size:14px;color:var(--color-text-primary);width:100%}
+.cart-btn{display:flex;align-items:center;gap:6px;background:#e53935;color:#fff;border:none;border-radius:var(--border-radius-md);padding:7px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.cart-count{background:#fff;color:#e53935;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center}
+
+.hero{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem 2rem;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hero-text h1{font-size:20px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.hero-text p{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.hero-stats{display:flex;gap:1.5rem}
+.stat{text-align:center}
+.stat-num{font-size:22px;font-weight:500;color:#e53935}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.cat-btn{padding:5px 12px;border-radius:20px;font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.cat-btn.active,.cat-btn:hover{background:#e53935;color:#fff;border-color:#e53935}
+
+.layout{display:grid;grid-template-columns:200px 1fr;gap:1.5rem}
+.filters{display:flex;flex-direction:column;gap:1rem}
+.filter-section h3{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.filter-option{display:flex;align-items:center;justify-content:space-between;padding:4px 0;cursor:pointer}
+.filter-option label{font-size:13px;color:var(--color-text-primary);cursor:pointer;display:flex;align-items:center;gap:8px}
+.filter-option input[type=checkbox]{accent-color:#e53935;cursor:pointer}
+.filter-count{font-size:11px;color:var(--color-text-secondary)}
+.filter-divider{height:0.5px;background:var(--color-border-tertiary)}
+.price-inputs{display:flex;gap:6px;align-items:center;margin-top:6px}
+.price-input{width:68px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 8px;font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.price-sep{font-size:12px;color:var(--color-text-secondary)}
+.apply-btn{margin-top:8px;width:100%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px;font-size:12px;cursor:pointer;color:var(--color-text-primary)}
+
+.products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.products-header h2{font-size:14px;color:var(--color-text-secondary)}
+.sort-select{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 10px;font-size:13px;background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1rem}
+
+.product-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;transition:border-color .15s}
+.product-card:hover{border-color:var(--color-border-secondary)}
+.product-img{background:var(--color-background-secondary);height:125px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img img{width:90px;height:90px;object-fit:contain}
+.product-badge{position:absolute;top:7px;left:7px;font-size:10px;font-weight:500;padding:2px 6px;border-radius:4px}
+.badge-sale{background:#fce8e8;color:#a32d2d}
+.badge-new{background:#ddf0e8;color:#1a6b46}
+.badge-multi{background:#e8f1fc;color:#0c447c}
+.product-info{padding:10px 11px 12px}
+.product-brand{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+.product-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px;line-height:1.35;min-height:32px}
+.product-variants{font-size:11px;color:var(--color-text-secondary);margin-bottom:7px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-size:14px;font-weight:500;color:#e53935}
+.product-price-range{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.add-to-cart{background:#e53935;color:#fff;border:none;border-radius:var(--border-radius-md);width:28px;height:28px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s}
+.add-to-cart:hover{background:#c62828}
+.add-to-cart.added{background:#2e7d32}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:100;display:none}
+.cart-overlay.open{display:block}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:290px;background:var(--color-background-primary);border-left:0.5px solid var(--color-border-tertiary);z-index:101;display:none;flex-direction:column;padding:1.25rem}
+.cart-panel.open{display:flex}
+.cart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cart-head h2{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:18px;line-height:1}
+.cart-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.cart-item{display:flex;gap:8px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.cart-item-img{width:40px;height:40px;background:var(--color-background-primary);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0.5px solid var(--color-border-tertiary)}
+.cart-item-img img{width:32px;height:32px;object-fit:contain}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:12px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:12px;color:#e53935;margin-top:2px}
+.cart-item-qty{display:flex;align-items:center;gap:5px;margin-top:5px}
+.qty-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;width:20px;height:20px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;color:var(--color-text-primary)}
+.qty-val{font-size:12px;min-width:14px;text-align:center;color:var(--color-text-primary)}
+.remove-item{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:14px;margin-left:auto;align-self:flex-start}
+.cart-empty{text-align:center;color:var(--color-text-secondary);font-size:13px;padding:2rem 0}
+.cart-footer{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--color-border-tertiary)}
+.cart-total-row{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:10px;color:var(--color-text-primary)}
+.checkout-btn{width:100%;background:#e53935;color:#fff;border:none;padding:9px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer}
+.checkout-btn:hover{background:#c62828}
+.ebay-link{display:block;text-align:center;margin-top:8px;font-size:11px;color:var(--color-text-secondary);text-decoration:none}
+.ebay-link:hover{color:#e53935}
+.no-results{padding:2rem 0;color:var(--color-text-secondary);font-size:14px}
+</style>
+
+<div class="store">
+  <nav class="nav">
+    <div class="logo">MY<span>KOD</span><sub>Официальный магазин</sub></div>
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Поиск товаров..." id="searchInput" oninput="filterProducts()">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Корзина
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Флешки, карты памяти и аксессуары</h1>
+      <p>Philips, SanDisk, Intenso, Verbatim — сертифицированные товары.<br>100% положительных отзывов · 1 027 продаж</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">позитивных<br>отзывов</div></div>
+      <div class="stat"><div class="stat-num">1027</div><div class="stat-label">продаж</div></div>
+      <div class="stat"><div class="stat-num">34</div><div class="stat-label">подписчика</div></div>
+    </div>
+  </div>
+
+  <div class="cats" id="catBtns"></div>
+
+  <div class="layout">
+    <aside class="filters">
+      <div class="filter-section">
+        <h3>Бренд</h3>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="Philips"> Philips</label><span class="filter-count">12</span></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="SanDisk"> SanDisk</label><span class="filter-count">3</span></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="Intenso"> Intenso</label><span class="filter-count">6</span></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="Verbatim"> Verbatim</label><span class="filter-count">2</span></div>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-section">
+        <h3>Категория</h3>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="USB-флешка"> USB-флешки</label></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="USB-C"> USB-C флешки</label></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="MicroSD"> MicroSD карты</label></div>
+        <div class="filter-option"><label><input type="checkbox" onchange="filterProducts()" value="HDD"> Внешние HDD</label></div>
+      </div>
+      <div class="filter-divider"></div>
+      <div class="filter-section">
+        <h3>Цена, €</h3>
+        <div class="price-inputs">
+          <input class="price-input" type="number" id="priceMin" placeholder="от">
+          <span class="price-sep">—</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="до">
+        </div>
+        <button class="apply-btn" onclick="filterProducts()">Применить</button>
+      </div>
+    </aside>
+
+    <div>
+      <div class="products-header">
+        <h2 id="productsCount">Показано товаров: 16</h2>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена ↑</option>
+          <option value="price-desc">Цена ↓</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h2>Корзина</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Итого</span><span id="cartTotal">0 €</span></div>
+    <button class="checkout-btn" onclick="checkout()">Оформить заказ ↗</button>
+    <a class="ebay-link" href="https://www.ebay.de/str/mykod" target="_blank">Купить на eBay →</a>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  {id:1,brand:"Philips",name:"Pico USB 3.0 Mini для автомобиля",cat:"USB-флешка",price:12.99,priceMax:24.99,badge:"multi",ebay:"https://www.ebay.de/itm/177976564594",img:"https://i.ebayimg.com/images/g/8-YAAeSwY0ppvSuc/s-l300.jpg"},
+  {id:2,brand:"Philips",name:"Pico USB 2.0 Nano Speicherstick",cat:"USB-флешка",price:9.99,priceMax:15.99,badge:"multi",ebay:"https://www.ebay.de/itm/177966017935",img:"https://i.ebayimg.com/images/g/ADgAAeSwu~dpy6OP/s-l300.jpg"},
+  {id:3,brand:"Philips",name:"USB 3.0 2-in-1 OTG Dual Drive USB-C",cat:"USB-C",price:11.99,priceMax:29.99,badge:"multi",ebay:"https://www.ebay.de/itm/177971775529",img:"https://i.ebayimg.com/images/g/5YcAAeSwO~JpurLf/s-l300.jpg"},
+  {id:4,brand:"Philips",name:"Snow USB 3.0 8–256 ГБ",cat:"USB-флешка",price:9.45,priceMax:32.75,badge:"multi",ebay:"https://www.ebay.de/itm/177974083632",img:"https://i.ebayimg.com/images/g/iREAAeSwXaZpu-U5/s-l300.jpg"},
+  {id:5,brand:"Philips",name:"Moon USB 3.1 Алюминий 32–128 ГБ",cat:"USB-флешка",price:13.99,priceMax:23.99,badge:"multi",ebay:"https://www.ebay.de/itm/177971842736",img:"https://i.ebayimg.com/images/g/cewAAeSwiLlpur7q/s-l300.jpg"},
+  {id:6,brand:"Intenso",name:"Twist Line Dual USB 3.2 + USB-C",cat:"USB-C",price:15.45,priceMax:44.95,badge:"multi",ebay:"https://www.ebay.de/itm/177555163513",img:"https://i.ebayimg.com/images/g/R9EAAeSwYhhpDbjK/s-l300.jpg"},
+  {id:7,brand:"Philips",name:"Moon USB 2.0 16–128 ГБ для PC/Mac",cat:"USB-флешка",price:9.99,priceMax:12.45,badge:"multi",ebay:"https://www.ebay.de/itm/177976685004",img:"https://i.ebayimg.com/images/g/jE0AAeSwEcFpy66E/s-l300.jpg"},
+  {id:8,brand:"SanDisk",name:"Cruzer Blade USB 2.0 16–128 ГБ",cat:"USB-флешка",price:9.49,priceMax:13.49,badge:"sale",ebay:"https://www.ebay.de/itm/178012504850",img:"https://i.ebayimg.com/images/g/5bsAAeSwM9xp0OE-/s-l300.jpg"},
+  {id:9,brand:"Philips",name:"Snow USB 2.0 цветная 8–128 ГБ",cat:"USB-флешка",price:8.49,priceMax:20.49,badge:"sale",ebay:"https://www.ebay.de/itm/177951913953",img:"https://i.ebayimg.com/images/g/dq8AAeSwfJZpuqiv/s-l300.jpg"},
+  {id:10,brand:"Intenso",name:"Micro Line USB 2.0 Mini 4–128 ГБ",cat:"USB-флешка",price:8.49,priceMax:21.49,badge:null,ebay:"https://www.ebay.de/itm/177595898187",img:"https://i.ebayimg.com/images/g/XlIAAeSwfbFpqBDM/s-l300.jpg"},
+  {id:11,brand:"Intenso",name:"Slim Line USB 3.2 Mini 8–128 ГБ",cat:"USB-флешка",price:8.49,priceMax:24.95,badge:null,ebay:"https://www.ebay.de/itm/177875742530",img:"https://i.ebayimg.com/images/g/HRUAAeSwkI1plwrU/s-l300.jpg"},
+  {id:12,brand:"Intenso",name:"Memory Case Внешний HDD 2.5\" USB 3.0",cat:"HDD",price:51.99,priceMax:179.99,badge:"multi",ebay:"https://www.ebay.de/itm/177948407432",img:"https://i.ebayimg.com/images/g/ZkEAAeSwwRlpu7o~/s-l300.jpg"},
+  {id:13,brand:"Intenso",name:"Alu Line USB 2.0 4–128 ГБ",cat:"USB-флешка",price:7.49,priceMax:18.95,badge:"sale",ebay:"https://www.ebay.de/itm/177591916996",img:"https://i.ebayimg.com/images/g/WNIAAeSwFixpHYfc/s-l300.jpg"},
+  {id:14,brand:"Philips",name:"Vivid USB 3.0 16–128 ГБ",cat:"USB-флешка",price:8.45,priceMax:23.95,badge:"multi",ebay:"https://www.ebay.de/itm/177956006200",img:"https://i.ebayimg.com/images/g/9fIAAeSwojBpUpud/s-l300.jpg"},
+  {id:15,brand:"Philips",name:"MicroSDXC 16–128 ГБ Class 10",cat:"MicroSD",price:12.99,priceMax:21.99,badge:"multi",ebay:"https://www.ebay.de/itm/177976804364",img:"https://i.ebayimg.com/images/g/pMwAAeSwPJppx8~d/s-l300.jpg"},
+  {id:16,brand:"Verbatim",name:"USB Stick Metall 32–64 ГБ Robust",cat:"USB-флешка",price:12.45,priceMax:15.45,badge:"sale",ebay:"https://www.ebay.de/itm/177985366851",img:"https://i.ebayimg.com/images/g/nbAAAeSwrIBpwRY7/s-l300.jpg"},
+  {id:17,brand:"Philips",name:"Click USB-C 3.2 32–512 ГБ",cat:"USB-C",price:13.99,priceMax:25.99,badge:"new",ebay:"https://www.ebay.de/itm/178021176258",img:"https://i.ebayimg.com/images/g/0moAAeSwSoZp0OZw/s-l300.jpg"},
+  {id:18,brand:"Verbatim",name:"Plectra USB-C Stick 64 ГБ OTG",cat:"USB-C",price:17.99,priceMax:null,badge:"new",ebay:"https://www.ebay.de/itm/177985424077",img:"https://i.ebayimg.com/images/g/YTUAAeSw7VZpwSUr/s-l300.jpg"},
+  {id:19,brand:"Intenso",name:"Speed Line USB 3.2 16–256 ГБ",cat:"USB-флешка",price:9.75,priceMax:34.95,badge:"multi",ebay:"https://www.ebay.de/itm/177526000755",img:"https://i.ebayimg.com/images/g/9FoAAeSwWVdo3P6H/s-l300.jpg"},
+  {id:20,brand:"Intenso",name:"Premium MicroSDXC UHS-I 32–256 ГБ",cat:"MicroSD",price:12.79,priceMax:27.99,badge:"multi",ebay:"https://www.ebay.de/itm/177759288111",img:"https://i.ebayimg.com/images/g/u8wAAeSwRzRpsykO/s-l300.jpg"},
+  {id:21,brand:"Philips",name:"Vivid USB 2.0 16–128 ГБ",cat:"USB-флешка",price:12.99,priceMax:16.99,badge:"multi",ebay:"https://www.ebay.de/itm/177955795515",img:"https://i.ebayimg.com/images/g/rgAAAeSw-6Zps-1Z/s-l300.jpg"},
+  {id:22,brand:"Philips",name:"SDHC 32 ГБ Class 10 80 МБ/с Full HD",cat:"MicroSD",price:10.25,priceMax:null,badge:"new",ebay:"https://www.ebay.de/itm/178015444700",img:"https://i.ebayimg.com/images/g/OmMAAeSwz6ppzkOZ/s-l300.jpg"},
+];
+
+const CATS = ["Все","USB-флешка","USB-C","MicroSD","HDD"];
+let cart={}, displayed=[...PRODUCTS], activeCat="Все";
+
+function initCats(){
+  const el=document.getElementById('catBtns');
+  el.innerHTML=CATS.map(c=>`<button class="cat-btn${c==='Все'?' active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+
+function setCat(cat){
+  activeCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.textContent===cat));
+  filterProducts();
+}
+
+function filterProducts(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const brands=[...document.querySelectorAll('input[type=checkbox]')].filter(c=>['Philips','SanDisk','Intenso','Verbatim'].includes(c.value)&&c.checked).map(c=>c.value);
+  const cats=[...document.querySelectorAll('input[type=checkbox]')].filter(c=>['USB-флешка','USB-C','MicroSD','HDD'].includes(c.value)&&c.checked).map(c=>c.value);
+  const minP=+document.getElementById('priceMin').value||0;
+  const maxP=+document.getElementById('priceMax').value||Infinity;
+  displayed=PRODUCTS.filter(p=>{
+    if(q&&!p.name.toLowerCase().includes(q)&&!p.brand.toLowerCase().includes(q))return false;
+    if(brands.length&&!brands.includes(p.brand))return false;
+    if(cats.length&&!cats.includes(p.cat))return false;
+    if(activeCat!=='Все'&&p.cat!==activeCat)return false;
+    if(p.price<minP||p.price>maxP)return false;
+    return true;
+  });
+  renderProducts(displayed);
+}
+
+function sortProducts(val){
+  if(val==='price-asc')displayed.sort((a,b)=>a.price-b.price);
+  else if(val==='price-desc')displayed.sort((a,b)=>b.price-a.price);
+  else if(val==='name')displayed.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  else displayed=[...PRODUCTS].filter(p=>displayed.find(d=>d.id===p.id));
+  renderProducts(displayed);
+}
+
+function renderProducts(list){
+  const grid=document.getElementById('productsGrid');
+  document.getElementById('productsCount').textContent=`Показано товаров: ${list.length}`;
+  if(!list.length){grid.innerHTML='<p class="no-results">Ничего не найдено</p>';return;}
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        ${p.badge?`<span class="product-badge badge-${p.badge}">${p.badge==='new'?'Новинка':p.badge==='sale'?'Скидка':'Разные объёмы'}</span>`:''}
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-variants">${p.priceMax?`от ${p.price.toFixed(2)} до ${p.priceMax.toFixed(2)} €`:`${p.price.toFixed(2)} €`}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">${p.price.toFixed(2)} €</div>
+          </div>
+          <button class="add-to-cart ${cart[p.id]?'added':''}" id="btn-${p.id}" onclick="addToCart(${p.id})">${cart[p.id]?'✓':'+'}</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!cart[id])cart[id]={product:p,qty:1};
+  else cart[id].qty++;
+  updateCartUI();
+  renderProducts(displayed);
+}
+
+function updateCartUI(){
+  const items=Object.values(cart);
+  const total=items.reduce((s,i)=>s+i.product.price*i.qty,0);
+  const count=items.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent=total.toFixed(2)+' €';
+  const el=document.getElementById('cartItems');
+  const footer=document.getElementById('cartFooter');
+  if(!items.length){el.innerHTML='<p class="cart-empty">Корзина пуста</p>';footer.style.display='none';return;}
+  footer.style.display='block';
+  el.innerHTML=items.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${i.product.img}" alt="${i.product.name}" style="width:32px;height:32px;object-fit:contain" onerror="this.style.display='none'"></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.product.name}</div>
+        <div class="cart-item-price">${i.product.price.toFixed(2)} €</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${i.product.id},-1)">−</button>
+          <span class="qty-val">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.product.id},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeItem(${i.product.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function changeQty(id,delta){
+  if(!cart[id])return;
+  cart[id].qty+=delta;
+  if(cart[id].qty<=0)delete cart[id];
+  updateCartUI();renderProducts(displayed);
+}
+function removeItem(id){delete cart[id];updateCartUI();renderProducts(displayed);}
+function toggleCart(){
+  const panel=document.getElementById('cartPanel');
+  const overlay=document.getElementById('cartOverlay');
+  const open=panel.classList.toggle('open');
+  overlay.classList.toggle('open',open);
+  if(open)updateCartUI();
+}
+function checkout(){
+  const items=Object.values(cart);
+  const total=document.getElementById('cartTotal').textContent;
+  const list=items.map(i=>`${i.product.brand} ${i.product.name} x${i.qty}`).join(', ');
+  sendPrompt(`Хочу оформить заказ: ${list}. Итого: ${total}. Помоги с оформлением.`);
+}
+
+initCats();
+renderProducts(PRODUCTS);
+</script>
